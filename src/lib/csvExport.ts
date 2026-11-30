@@ -91,5 +91,5 @@ export function exportFullLedgerCsv(transactions: LedgerTransaction[]): void {
     tx.voided ? "Voided" : "Active",
   ]);
 
-  triggerCsvDownload("bahibol-ledger.csv", [header, ...dataRows]);
+  triggerCsvDownload("bhaibol-ledger.csv", [header, ...dataRows]);
 }

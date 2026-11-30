@@ -49,7 +49,7 @@ const TOTAL_SILENCE_SLEEP_MS = 3 * 60 * 1000; // 3 minutes
 const POST_TTS_RESUME_DELAY_MS = 400;
 const MIN_CONFIDENCE = 0.4;
 const MIN_CHARS = 2;
-const SOFT_ENERGY_FLOOR = 0.004;
+const SOFT_ENERGY_FLOOR = 0.002;
 
 export function describeMicError(err: unknown): string {
   const name = err instanceof Error ? err.name : typeof err === "string" ? err : "";
@@ -115,6 +115,7 @@ export function useContinuousVoice({
   const lastActivityAtRef = useRef(Date.now());
   const pausedForTtsRef = useRef(false);
   const recentPeakEnergyRef = useRef(0.05);
+  const audioSignalObservedRef = useRef(false);
 
   const bufferedFinalRef = useRef("");
   const bufferedInterimRef = useRef("");
@@ -204,8 +205,8 @@ export function useContinuousVoice({
     // Drop short noise blips (< 2 chars) or very low confidence (< 0.4)
     if (combined.length < MIN_CHARS) return;
     if (conf > 0 && conf < MIN_CONFIDENCE) return;
-    // Soft energy threshold check (never rejects by pitch!)
-    if (recentPeakEnergyRef.current < SOFT_ENERGY_FLOOR) return;
+    // Soft energy threshold check only when live audio samples are observed (never rejects by pitch!)
+    if (audioSignalObservedRef.current && recentPeakEnergyRef.current < SOFT_ENERGY_FLOOR) return;
 
     lastActivityAtRef.current = Date.now();
     onUtteranceRef.current(combined, conf);
@@ -239,7 +240,7 @@ export function useContinuousVoice({
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       setMicError(
-        "Web SpeechRecognition is not available in this browser. Please open BahiBol in Google Chrome or use Voice Simulator."
+        "Web SpeechRecognition is not available in this browser. Please open BhaiBol in Google Chrome or use Voice Simulator."
       );
       stopSession(false);
       return;
@@ -378,10 +379,20 @@ export function useContinuousVoice({
     if (sessionActiveRef.current) return;
     setMicError(null);
 
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setMicError(
+        "Web SpeechRecognition is not available in this browser. Please open BhaiBol in Google Chrome or use Voice Simulator."
+      );
+      return;
+    }
+
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setMicError(describeMicError("NotFoundError"));
       return;
     }
+
+    audioSignalObservedRef.current = false;
 
     try {
       // Enable noise suppression, echo cancellation, and auto gain control
@@ -396,29 +407,40 @@ export function useContinuousVoice({
       streamRef.current = stream;
 
       // Soft RMS energy monitor only (never pitch-based rejection)
-      const ctx = new AudioContext();
-      audioCtxRef.current = ctx;
-      const source = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 1024;
-      source.connect(analyser);
-      analyserRef.current = analyser;
-
-      const data = new Float32Array(analyser.fftSize);
-      const tick = () => {
-        if (!analyserRef.current) return;
-        analyserRef.current.getFloatTimeDomainData(data);
-        let sumSq = 0;
-        for (let i = 0; i < data.length; i++) {
-          sumSq += data[i] * data[i];
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") {
+          void ctx.resume().catch(() => undefined);
         }
-        const rms = Math.sqrt(sumSq / data.length);
-        // Track soft energy floor with slow decay so gentle voices always pass
-        recentPeakEnergyRef.current = Math.max(rms, recentPeakEnergyRef.current * 0.96);
-        setMicLevel(Math.min(1, rms * 7));
+        audioCtxRef.current = ctx;
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        source.connect(analyser);
+        analyserRef.current = analyser;
+
+        const data = new Float32Array(analyser.fftSize);
+        const tick = () => {
+          if (!analyserRef.current) return;
+          analyserRef.current.getFloatTimeDomainData(data);
+          let sumSq = 0;
+          for (let i = 0; i < data.length; i++) {
+            sumSq += data[i] * data[i];
+          }
+          const rms = Math.sqrt(sumSq / data.length);
+          if (rms > 0.0005) {
+            audioSignalObservedRef.current = true;
+          }
+          // Track soft energy floor with gentle decay so quiet voices always pass
+          recentPeakEnergyRef.current = Math.max(rms, recentPeakEnergyRef.current * 0.985);
+          setMicLevel(Math.min(1, rms * 7));
+          rafIdRef.current = requestAnimationFrame(tick);
+        };
         rafIdRef.current = requestAnimationFrame(tick);
-      };
-      rafIdRef.current = requestAnimationFrame(tick);
+      }
     } catch (err) {
       setMicError(describeMicError(err));
       return;

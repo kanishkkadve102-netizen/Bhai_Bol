@@ -157,7 +157,7 @@ export const VoiceSimulatorDrawer: React.FC<VoiceSimulatorDrawerProps> = ({
               Voice Simulator
             </h2>
             <p className="text-xs text-[#5A606A] mt-0.5">
-              Tap any phrase to test BahiBol without speaking into a microphone
+              Tap any phrase to test BhaiBol without speaking into a microphone
             </p>
           </div>
           <button

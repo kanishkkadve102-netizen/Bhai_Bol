@@ -1,4 +1,4 @@
-import { getSettings, updateSettings } from "../db/bahibolDb";
+import { getSettings, updateSettings } from "../db/bhaibolDb";
 
 let cachedVoice: SpeechSynthesisVoice | null = null;
 let cachedVoiceName = "";

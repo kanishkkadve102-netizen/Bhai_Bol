@@ -13,7 +13,7 @@ import type {
   UtteranceIntent,
 } from "../types";
 
-export class BahiBolDatabase extends Dexie {
+export class BhaiBolDatabase extends Dexie {
   customers!: Table<CustomerRecord, string>;
   transactions!: Table<TransactionRecord, string>;
   chats!: Table<ChatRecord, string>;
@@ -21,7 +21,7 @@ export class BahiBolDatabase extends Dexie {
   settings!: Table<SettingsRecord, string>;
 
   constructor() {
-    super("BahiBolLedgerDB");
+    super("BhaiBolLedgerDB");
     this.version(1).stores({
       customers: "id, name, *aliases, phone, createdAt",
       transactions: "id, customerId, type, createdAt, chatId, voided",
@@ -32,7 +32,7 @@ export class BahiBolDatabase extends Dexie {
   }
 }
 
-export const db = new BahiBolDatabase();
+export const db = new BhaiBolDatabase();
 
 export const DEFAULT_SETTINGS: SettingsRecord = {
   id: "default",

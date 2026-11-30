@@ -22,7 +22,7 @@ export class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    console.error("[BahiBol ErrorBoundary]", error, info.componentStack);
+    console.error("[BhaiBol ErrorBoundary]", error, info.componentStack);
   }
 
   handleReload = () => {
@@ -36,7 +36,7 @@ export class ErrorBoundary extends React.Component<
         <div className="min-h-screen bg-[#F8F7F4] text-[#17191C] flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-white border border-[#E4E2DC] rounded-2xl p-6 space-y-4">
             <h1 className="font-display font-bold text-xl text-[#17191C]">
-              BahiBol encountered an error
+              BhaiBol encountered an error
             </h1>
             <p className="text-sm text-[#4B525C] leading-relaxed">
               Aapka khata IndexedDB mein surakshit hai. Dobara shuru karne ke liye neeche button dabaiye.
@@ -51,7 +51,7 @@ export class ErrorBoundary extends React.Component<
               onClick={this.handleReload}
               className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F6B4E] hover:bg-[#0B573F] text-white text-sm font-semibold transition-colors"
             >
-              Reload BahiBol
+              Reload BhaiBol
             </button>
           </div>
         </div>

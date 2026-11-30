@@ -18,43 +18,43 @@ export function normalizeDigits(input: string): string {
 }
 
 const COMPOUND_PHRASES: Array<[RegExp, number]> = [
-  [/\b(?:dhai|dhaai|adai)\s*hazaar\b|\b(?:dhai|dhaai)\s*hazar\b/gi, 2500],
-  [/\b(?:dedh|derh)\s*hazaar\b|\b(?:dedh|derh)\s*hazar\b/gi, 1500],
-  [/\b(?:sawa|sava)\s*hazaar\b|\b(?:sawa|sava)\s*hazar\b/gi, 1250],
-  [/\b(?:saadhe|sadhe|sade)\s*do\s*hazaar\b/gi, 2500],
-  [/\b(?:saadhe|sadhe|sade)\s*teen\s*hazaar\b/gi, 3500],
-  [/\b(?:dhai|dhaai|adai)\s*sau\b|\b(?:dhai|dhaai)\s*so\b/gi, 250],
-  [/\b(?:dedh|derh)\s*sau\b|\b(?:dedh|derh)\s*so\b/gi, 150],
-  [/\b(?:sawa|sava)\s*sau\b|\b(?:sawa|sava)\s*so\b/gi, 125],
-  [/\b(?:paune|pone)\s*do\s*sau\b/gi, 175],
-  [/\b(?:sawa|sava)\s*do\s*sau\b/gi, 225],
-  [/\b(?:saadhe|sadhe|sade)\s*teen\s*sau\b/gi, 350],
-  [/\b(?:saadhe|sadhe|sade)\s*chaar\s*sau\b|\b(?:saadhe|sadhe|sade)\s*char\s*sau\b/gi, 450],
-  [/\b(?:saadhe|sadhe|sade)\s*paanch\s*sau\b|\b(?:saadhe|sadhe|sade)\s*panch\s*sau\b/gi, 550],
-  [/\b(?:saadhe|sadhe|sade)\s*chhe\s*sau\b/gi, 650],
-  [/\b(?:saadhe|sadhe|sade)\s*saat\s*sau\b/gi, 750],
-  [/\btwo\s*fifty\b/gi, 250],
-  [/\bone\s*fifty\b/gi, 150],
-  [/\bthree\s*fifty\b/gi, 350],
-  [/\bfour\s*fifty\b/gi, 450],
-  [/\bfive\s*fifty\b/gi, 550],
-  [/\btwo\s*twenty\b/gi, 220],
-  [/\btwo\s*forty\b/gi, 240],
-  [/\bfive\s*twenty\b/gi, 520],
-  [/\btwo\s*hundred\s*(?:and\s*)?fifty\b/gi, 250],
-  [/\bone\s*hundred\s*(?:and\s*)?fifty\b/gi, 150],
-  [/\bdo\s*sau\s*pachas\b|\bdo\s*sau\s*pachaas\b/gi, 250],
-  [/\bchaar\s*sau\s*pachas\b|\bchar\s*sau\s*pachaas\b/gi, 450],
-  [/\bteen\s*sau\s*pachas\b/gi, 350],
-  [/\bpaanch\s*sau\s*bees\b/gi, 520],
-  [/\bdo\s*hazaar\s*chaar\s*sau\s*pachaas\b|\bdo\s*hazar\s*char\s*sau\s*pachas\b/gi, 2450],
-  [/\bdo\s*hazaar\s*paanch\s*sau\b|\bdo\s*hazar\s*panch\s*sau\b/gi, 2500],
-  [/\bteen\s*hazaar\s*do\s*sau\b|\bteen\s*hazar\s*do\s*sau\b/gi, 3200],
-  [/ढाई\s*सौ/g, 250],
-  [/डेढ़\s*सौ|डेढ\s*सौ/g, 150],
-  [/पचास/g, 50],
-  [/दो\s*हज़ार|दो\s*हजार/g, 2000],
-  [/एक\s*हज़ार|एक\s*हजार/g, 1000],
+  [/\b(?:dhai|dhaai|adai)\s*hazaar\b|\b(?:dhai|dhaai)\s*hazar\b/i, 2500],
+  [/\b(?:dedh|derh)\s*hazaar\b|\b(?:dedh|derh)\s*hazar\b/i, 1500],
+  [/\b(?:sawa|sava)\s*hazaar\b|\b(?:sawa|sava)\s*hazar\b/i, 1250],
+  [/\b(?:saadhe|sadhe|sade)\s*do\s*hazaar\b/i, 2500],
+  [/\b(?:saadhe|sadhe|sade)\s*teen\s*hazaar\b/i, 3500],
+  [/\b(?:dhai|dhaai|adai)\s*sau\b|\b(?:dhai|dhaai)\s*so\b/i, 250],
+  [/\b(?:dedh|derh)\s*sau\b|\b(?:dedh|derh)\s*so\b/i, 150],
+  [/\b(?:sawa|sava)\s*sau\b|\b(?:sawa|sava)\s*so\b/i, 125],
+  [/\b(?:paune|pone)\s*do\s*sau\b/i, 175],
+  [/\b(?:sawa|sava)\s*do\s*sau\b/i, 225],
+  [/\b(?:saadhe|sadhe|sade)\s*teen\s*sau\b/i, 350],
+  [/\b(?:saadhe|sadhe|sade)\s*chaar\s*sau\b|\b(?:saadhe|sadhe|sade)\s*char\s*sau\b/i, 450],
+  [/\b(?:saadhe|sadhe|sade)\s*paanch\s*sau\b|\b(?:saadhe|sadhe|sade)\s*panch\s*sau\b/i, 550],
+  [/\b(?:saadhe|sadhe|sade)\s*chhe\s*sau\b/i, 650],
+  [/\b(?:saadhe|sadhe|sade)\s*saat\s*sau\b/i, 750],
+  [/\btwo\s*fifty\b/i, 250],
+  [/\bone\s*fifty\b/i, 150],
+  [/\bthree\s*fifty\b/i, 350],
+  [/\bfour\s*fifty\b/i, 450],
+  [/\bfive\s*fifty\b/i, 550],
+  [/\btwo\s*twenty\b/i, 220],
+  [/\btwo\s*forty\b/i, 240],
+  [/\bfive\s*twenty\b/i, 520],
+  [/\btwo\s*hundred\s*(?:and\s*)?fifty\b/i, 250],
+  [/\bone\s*hundred\s*(?:and\s*)?fifty\b/i, 150],
+  [/\bdo\s*sau\s*pachas\b|\bdo\s*sau\s*pachaas\b/i, 250],
+  [/\bchaar\s*sau\s*pachas\b|\bchar\s*sau\s*pachaas\b/i, 450],
+  [/\bteen\s*sau\s*pachas\b/i, 350],
+  [/\bpaanch\s*sau\s*bees\b/i, 520],
+  [/\bdo\s*hazaar\s*chaar\s*sau\s*pachaas\b|\bdo\s*hazar\s*char\s*sau\s*pachas\b/i, 2450],
+  [/\bdo\s*hazaar\s*paanch\s*sau\b|\bdo\s*hazar\s*panch\s*sau\b/i, 2500],
+  [/\bteen\s*hazaar\s*do\s*sau\b|\bteen\s*hazar\s*do\s*sau\b/i, 3200],
+  [/ढाई\s*सौ/, 250],
+  [/डेढ़\s*सौ|डेढ\s*सौ/, 150],
+  [/पचास/, 50],
+  [/दो\s*हज़ार|दो\s*हजार/, 2000],
+  [/एक\s*हज़ार|एक\s*हजार/, 1000],
 ];
 
 const WORD_VALUES: Record<string, number> = {
@@ -137,11 +137,16 @@ export function extractAmountFromText(rawText: string): {
     };
   }
 
-  // Strip quantity phrases like "2 kilo", "1 kg", "2 packet", "1 litre", "500 gram"
-  const withoutQuantities = text.replace(
-    /\b(?:\d+|ek|do|teen|chaar|char|paanch|panch|aadha|adha|one|two|three)\s*(?:kg|kilo|kilogram|gram|gm|g|litre|liter|ltr|packet|pkt|bottle|dibba|bag|balti|piece|pcs|dozen)\b/gi,
-    " "
-  );
+  // Strip quantity phrases like "2 kilo", "1 kg", "ek tel packet", "2 packet", "1 litre", "500 gram"
+  const withoutQuantities = text
+    .replace(
+      /\b(?:\d+|ek|do|teen|chaar|char|paanch|panch|aadha|adha|one|two|three)\s+(?:[a-z]+\s+)?(?:kg|kilo|kilogram|gram|gm|g|litre|liter|ltr|packet|pkt|bottle|dibba|bag|balti|piece|pcs|dozen)\b/gi,
+      " "
+    )
+    .replace(
+      /\b(?:\d+|ek|do|teen|chaar|char|paanch|panch|aadha|adha|one|two|three)\s*(?:kg|kilo|gm|ltr|pkt)\b/gi,
+      " "
+    );
 
   // 1. Check explicit digits (prefer the last currency number in the sentence)
   const digitMatches = Array.from(

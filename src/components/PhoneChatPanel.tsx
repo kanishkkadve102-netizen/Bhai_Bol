@@ -136,7 +136,7 @@ export const PhoneChatPanel: React.FC<PhoneChatPanelProps> = ({
 
   return (
     <section
-      aria-label="BahiBol Voice Chat"
+      aria-label="BhaiBol Voice Chat"
       className="flex flex-col w-full lg:w-[395px] xl:w-[405px] shrink-0 bg-white border border-[#E4E2DC] rounded-2xl overflow-hidden h-[calc(100vh-132px)] min-h-[600px] max-h-[850px]"
     >
       {/* WhatsApp-inspired Munshi Chat Header */}
@@ -156,7 +156,7 @@ export const PhoneChatPanel: React.FC<PhoneChatPanelProps> = ({
           </div>
           <div className="min-w-0">
             <h2 className="font-display font-semibold text-sm sm:text-base leading-tight truncate">
-              {chatTitle && chatTitle !== "New chat" ? chatTitle : "BahiBol Munshi"}
+              {chatTitle && chatTitle !== "New chat" ? chatTitle : "BhaiBol Munshi"}
             </h2>
             <div className="flex items-center gap-1.5 text-xs text-white/85 truncate mt-0.5">
               <span>{langMeta.nativeLabel}</span>

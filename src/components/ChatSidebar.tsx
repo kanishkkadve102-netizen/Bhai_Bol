@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 import type { ChatRecord } from "../types";
-import { getRelativeDayBucket } from "../db/bahibolDb";
+import { getRelativeDayBucket } from "../db/bhaibolDb";
 
 interface ChatSidebarProps {
   chats: ChatRecord[];
@@ -190,6 +190,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
+                        if (e.target !== e.currentTarget) return;
                         if (e.key === "Enter" || e.key === " ") {
                           e.preventDefault();
                           onSelectChat(chat.id);

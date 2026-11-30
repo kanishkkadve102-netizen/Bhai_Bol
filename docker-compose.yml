@@ -1,7 +1,7 @@
 services:
-  bahibol:
+  bhaibol:
     build: .
-    container_name: bahibol
+    container_name: bhaibol
     ports:
       - "3000:3000"
     environment:

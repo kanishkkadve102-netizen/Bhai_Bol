@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build && \
     npx esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs
 
-# Stage 2: Minimal production runtime serving built BahiBol UI + /api/* on port 3000
+# Stage 2: Minimal production runtime serving built BhaiBol UI + /api/* on port 3000
 FROM node:20-alpine AS runner
 WORKDIR /app
 

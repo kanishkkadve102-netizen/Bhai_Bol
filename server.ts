@@ -65,6 +65,7 @@ async function startServer() {
     if (typeof transcript !== "string" || !transcript.trim()) {
       return res.status(400).json({ error: "Missing transcript" });
     }
+    const cleanTranscript = transcript.trim().slice(0, 1000);
 
     const customerList = Array.isArray(customers)
       ? customers
@@ -102,7 +103,7 @@ async function startServer() {
           .join("\n")
       : "";
 
-    const systemInstruction = `You are BahiBol, a warm, fast, respectful Indian kirana shop munshi assistant.
+    const systemInstruction = `You are BhaiBol, a warm, fast, respectful Indian kirana shop munshi assistant.
 Return ONE compact JSON object in a single call. NEVER ask "Dobara boliye" if words were heard — ask one specific short question using what was heard.
 
 RULES FOR reply_text:
@@ -146,7 +147,7 @@ ${historyText || "(start of conversation)"}`;
     try {
       const response = await ai.models.generateContent({
         model: "gemini-3.1-flash-lite",
-        contents: `User said: "${transcript.trim()}"`,
+        contents: `User said: "${cleanTranscript}"`,
         config: {
           systemInstruction,
           temperature: 0,
@@ -226,7 +227,10 @@ ${historyText || "(start of conversation)"}`;
         },
       });
 
-      const raw = (response.text ?? "{}").trim();
+      const raw = (response.text ?? "{}")
+        .trim()
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/i, "");
       const parsed = JSON.parse(raw);
       res.json(parsed);
     } catch (err: unknown) {
@@ -254,7 +258,7 @@ ${historyText || "(start of conversation)"}`;
 
   app.listen(PORT, HOST, () => {
     console.log(
-      `BahiBol server listening on http://${HOST}:${PORT} (mode: ${ai ? "Gemini Flash-Lite" : "Offline Local"})`
+      `BhaiBol server listening on http://${HOST}:${PORT} (mode: ${ai ? "Gemini Flash-Lite" : "Offline Local"})`
     );
   });
 }

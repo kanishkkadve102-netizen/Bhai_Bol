@@ -1,5 +1,5 @@
 import type { Customer, LedgerTransaction, MessageSummaryCard } from "../types";
-import { getRelativeDayBucket } from "../db/bahibolDb";
+import { getRelativeDayBucket } from "../db/bhaibolDb";
 import { transliterateDevanagariToRoman } from "./nameMatcher";
 
 export interface MemoryQueryResolution {

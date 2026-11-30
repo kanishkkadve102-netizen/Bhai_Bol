@@ -22,7 +22,7 @@ import {
   updateSettings,
   updateTransactionAmount,
   voidTransactionRecord,
-} from "./db/bahibolDb";
+} from "./db/bhaibolDb";
 import { useContinuousVoice } from "./hooks/useContinuousVoice";
 import { MUNSHI_COPY } from "./i18n/languages";
 import {
@@ -140,11 +140,15 @@ export default function App() {
   useEffect(() => {
     let active = true;
     (async () => {
-      await seedDatabaseIfEmpty();
-      if (!active) return;
-      await refreshFromDexie();
-      if (!active) return;
-      setDbReady(true);
+      try {
+        await seedDatabaseIfEmpty();
+        if (!active) return;
+        await refreshFromDexie();
+      } catch (err) {
+        console.error("[BhaiBol IndexedDB bootstrap]", err);
+      } finally {
+        if (active) setDbReady(true);
+      }
       const voiceName = await initStableVoice();
       if (active) {
         setStableVoiceName(voiceName || getStableVoiceName());
@@ -768,13 +772,17 @@ export default function App() {
                 debugTiming
               );
             } else {
-              await addCustomerRecord({
+              const created = await addCustomerRecord({
                 name: currentPending.customerName,
                 aliases: [currentPending.customerName.split(" ")[0]].filter(Boolean),
               });
               const updated = await loadAllDatabaseState();
               setRawCustomers(updated.customers);
-              setPendingState({ ...currentPending, kind: "missing_amount" });
+              setPendingState({
+                ...currentPending,
+                kind: "missing_amount",
+                customerId: created.id,
+              });
               await munshiRespond(
                 MUNSHI_COPY.askAmountForCustomer(currentPending.customerName),
                 { intent: "add_customer", debugTiming }
@@ -955,6 +963,19 @@ export default function App() {
             }
           }
         }
+      }
+
+      // Clear stale pending prompt if user moved on to a fresh standalone command
+      if (
+        currentPending &&
+        (parsed.intent === "daily_summary" ||
+          parsed.intent === "check_balance" ||
+          parsed.intent === "query_history" ||
+          parsed.intent === "remind" ||
+          parsed.intent === "undo" ||
+          parsed.intent === "reset_khata")
+      ) {
+        setPendingState(null);
       }
 
       // 2. Spoken Reset Khata -> ask for confirmation first!
@@ -1569,7 +1590,7 @@ export default function App() {
             }}
             className="font-display font-bold text-xl tracking-tight text-[#0F6B4E] whitespace-nowrap shrink-0"
           >
-            BahiBol
+            BhaiBol
           </a>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#4B525C]">
@@ -1668,7 +1689,7 @@ export default function App() {
 
         <div className={`${mobileTab === "chat" ? "flex" : "hidden"} lg:flex`}>
           <PhoneChatPanel
-            chatTitle={activeChat?.title || "BahiBol Munshi"}
+            chatTitle={activeChat?.title || "BhaiBol Munshi"}
             messages={messages}
             agentState={agentState}
             isListening={voice.isListening}
