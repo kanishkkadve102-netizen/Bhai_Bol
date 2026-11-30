@@ -1,0 +1,12 @@
+services:
+  bahibol:
+    build: .
+    container_name: bahibol
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped

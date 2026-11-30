@@ -1,0 +1,6 @@
+{
+  "name": "BahiBol — Voice Udhaar Ledger",
+  "description": "Voice-first udhaar (credit) ledger for Indian kirana shopkeepers with Hindi, Hinglish, and regional language support, voice enrollment, confirmation safety, and live khata tracking.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
